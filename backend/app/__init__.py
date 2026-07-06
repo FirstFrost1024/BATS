@@ -22,6 +22,9 @@ def create_app(config_class=Config):
 
     if app.config.get("AUTO_CREATE_DB"):
         with app.app_context():
+            from app.utils.db import ensure_mysql_database
+
+            ensure_mysql_database(app.config["SQLALCHEMY_DATABASE_URI"])
             db.create_all()
             seed_demo_data()
 
