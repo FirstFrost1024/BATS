@@ -1,0 +1,14 @@
+name: BATS
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - Flask==3.0.3
+      - Flask-Cors==4.0.1
+      - Flask-JWT-Extended==4.6.0
+      - Flask-SQLAlchemy==3.1.1
+      - PyMySQL==1.1.1
+      - openpyxl==3.1.5
+

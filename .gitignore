@@ -1,0 +1,16 @@
+node_modules/
+.npm-cache/
+.pip-cache/
+dist/
+.vite/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+instance/
+backend/bats.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+*.log
+.env
