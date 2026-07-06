@@ -22,6 +22,7 @@ BATS/
 ├── frontend/      # Vue3 前端
 ├── database/      # MySQL 建表与测试数据 SQL
 ├── docs/          # 项目文档
+├── .env.example   # 系统配置模板（复制为 .env 后修改）
 ├── environment.yml
 └── README.md
 ```
@@ -115,6 +116,14 @@ npm.cmd run build
 
 ## 6. 启动项目
 
+首次启动前，在项目根目录复制配置模板：
+
+```powershell
+copy .env.example .env
+```
+
+按需编辑 `.env` 即可修改数据库、端口、密钥等全部配置项（详见第 7 节）。
+
 启动后端：
 
 ```powershell
@@ -142,18 +151,48 @@ npm.cmd run dev
 http://127.0.0.1:5173
 ```
 
-当前 `dev` 脚本会先执行生产构建，再用 Node.js 启动本地静态服务，并自动代理 `/api` 到 `http://127.0.0.1:5050`。
+当前 `dev` 脚本会先执行生产构建，再用 Node.js 启动本地静态服务，并自动代理 `/api` 到 `.env` 中配置的 `API_HOST:API_PORT`（默认 `127.0.0.1:5050`）。
 
-## 7. 数据库配置
+## 7. 环境配置
 
-默认不配置 `DATABASE_URL` 时，后端会自动创建 SQLite 演示库 `backend/bats.db`，并写入演示数据。
+项目根目录的 `.env` 文件统一管理前后端全部配置。首次使用请执行：
 
-如需使用 MySQL：
+```powershell
+copy .env.example .env
+```
+
+`.env.example` 中包含所有可用配置项及说明，常用项如下：
+
+| 配置项 | 默认值 | 说明 |
+|---|---|---|
+| `DATABASE_URL` | （空，使用 SQLite） | 数据库连接；不设置时自动创建 `backend/bats.db` 并写入演示数据 |
+| `SECRET_KEY` | 开发默认值 | Flask 密钥，生产环境务必修改 |
+| `JWT_SECRET_KEY` | 开发默认值 | JWT 签名密钥，生产环境务必修改 |
+| `AUTO_CREATE_DB` | `true` | 启动时自动建表并写入演示数据 |
+| `HOST` / `PORT` | `127.0.0.1` / `5050` | 后端监听地址与端口 |
+| `FLASK_DEBUG` | `false` | 后端调试模式 |
+| `FRONTEND_HOST` / `FRONTEND_PORT` | `127.0.0.1` / `5173` | 前端静态服务地址与端口 |
+| `API_HOST` / `API_PORT` | `127.0.0.1` / `5050` | 前端代理的后端 API 地址 |
+| `VITE_API_BASE_URL` | `/api/v1` | 前端 API 基础路径（构建时注入） |
+
+### 使用 MySQL
+
+1. 初始化数据库：
 
 ```powershell
 cmd /c "mysql -u root -p < database\01_create_tables.sql"
 cmd /c "mysql -u root -p < database\02_insert_test_data.sql"
-$env:DATABASE_URL="mysql+pymysql://root:password@127.0.0.1:3306/bats_db?charset=utf8mb4"
+```
+
+2. 在 `.env` 中取消注释并修改 `DATABASE_URL`：
+
+```env
+DATABASE_URL=mysql+pymysql://root:password@127.0.0.1:3306/bats_db?charset=utf8mb4
+```
+
+3. 启动后端：
+
+```powershell
 cd backend
 conda run -n BATS python run.py
 ```
@@ -189,4 +228,4 @@ conda run -n BATS python run.py
 
 如果 pip 提示写入用户目录失败，请确认使用的是 `conda run -n BATS python -m pip ...`，并带上 `--no-user`。
 
-如果 5050 或 5173 端口被占用，可通过环境变量 `PORT` 修改后端端口，通过 `FRONTEND_PORT` 修改前端端口。
+如果 5050 或 5173 端口被占用，可在 `.env` 中修改 `PORT`、`FRONTEND_PORT`，并同步调整 `API_PORT`。

@@ -2,6 +2,9 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer, request as httpRequest } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadProjectEnv } from "./load-env.mjs";
+
+loadProjectEnv();
 
 const root = fileURLToPath(new URL("./dist", import.meta.url));
 const host = process.env.FRONTEND_HOST || "127.0.0.1";

@@ -1,4 +1,10 @@
 import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
 
 
 class Config:
@@ -12,6 +18,3 @@ class Config:
     HOST = os.getenv("HOST", "127.0.0.1")
     PORT = int(os.getenv("PORT", "5050"))
     DEBUG = os.getenv("FLASK_DEBUG", "false").lower() == "true"
-
-    # MySQL example:
-    # DATABASE_URL=mysql+pymysql://root:password@127.0.0.1:3306/bats_db?charset=utf8mb4

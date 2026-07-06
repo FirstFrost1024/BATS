@@ -5,9 +5,9 @@
 1. 创建 MySQL 服务并确认账号有建库权限。
 2. 执行 `database/01_create_tables.sql` 创建 `bats_db` 与业务表。
 3. 执行 `database/02_insert_test_data.sql` 写入演示数据。
-4. 在 `backend/config.py` 或 `.env` 中配置：
+4. 在项目根目录 `.env` 中配置：
 
-```bash
+```env
 DATABASE_URL=mysql+pymysql://root:password@127.0.0.1:3306/bats_db?charset=utf8mb4
 ```
 
